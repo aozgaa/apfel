@@ -52,9 +52,10 @@ build: check-toolchain bump-patch generate-build-info update-readme
 install: build
 	@pkill -f "apfel --serve" 2>/dev/null || true
 	@sleep 1
-	@if [ -w "$(PREFIX)/bin" ]; then \
-		install .build/release/$(BINARY) $(PREFIX)/bin/$(BINARY); \
-	else \
+	@if ! [ -d "$(PREFIX)/" ]; then \
+		mkdir -p "$(PREFIX)"; \
+	fi
+	@if ! install .build/release/$(BINARY) $(PREFIX)/bin/$(BINARY); then \
 		sudo install .build/release/$(BINARY) $(PREFIX)/bin/$(BINARY); \
 	fi
 	@echo "✓ installed: $$($(PREFIX)/bin/$(BINARY) --version)"
